@@ -31,6 +31,63 @@ public class Evento {
 
     }
 
+    public void inscrever(Participante participante){
+        if(inscritos.contains(participante)){
+            System.out.println("Participante Já Inscrito neste Evento.");
+
+        }else if(inscritos.size() >= capacidade){
+            filaEspera.add(participante);
+        }else {
+            this.inscritos.add(participante);
+        }
+
+    }
+
+    public void cancelarInscricao(Participante participante){
+        inscritos.remove(participante);
+        if(!filaEspera.isEmpty()){
+            Participante proximo = filaEspera.poll();
+            this.inscritos.add(proximo);
+
+        }
+    }
+
+    public boolean isLotado(){
+        if(this.inscritos.size() >= this.capacidade){
+            return true;
+        }
+        return false;
+    }
+
+    public int getVagasDisponiveis(){
+        int vaga = this.capacidade - inscritos.size();
+        return vaga;
+    }
+
+    public String getId(){
+        return this.id;
+    }
+    public String getNome(){
+        return this.nome;
+    }
+    public LocalDateTime getData(){
+        return this.data;
+    }
+    public String getLocal(){
+        return this.local;
+    }
+    public int getCapacidade(){
+        return this.capacidade;
+    }
+    public Categoria getCategoria(){
+        return this.categoria;
+    }
+    public Set<Participante> getInscritos(){
+        return this.inscritos;
+    }
+    public Queue<Participante> getFilaEspera(){
+        return this.filaEspera;
+    }
 
 
 }
