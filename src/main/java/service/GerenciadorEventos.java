@@ -1,5 +1,7 @@
 package service;
 
+import exception.EventoNaoEncontradoException;
+import exception.ParticipanteNaoEncontradoException;
 import model.Categoria;
 import model.Evento;
 import model.Participante;
@@ -31,8 +33,12 @@ public class GerenciadorEventos{
     }
 
     public Evento buscarEvento(String id){
-
-    return this.eventos.get(id);
+       Evento evento = this.eventos.get(id);
+       if(evento == null){
+           throw new EventoNaoEncontradoException("Evento não encontrado");
+       }else {
+           return evento;
+       }
     }
 
     public void listarTodos(){
@@ -61,12 +67,25 @@ public class GerenciadorEventos{
     public void inscreverParticipante(String idEvento,String idParticipante){
         Evento evento = this.eventos.get(idEvento);
         Participante participante = this.participante.get(idParticipante);
-        evento.inscrever(participante);
+        if(evento == null){
+            throw new EventoNaoEncontradoException("Evento não encontrado");
+        }else if(participante == null) {
+            throw new ParticipanteNaoEncontradoException("Participante não Encontrado");
+        }else{
+            evento.inscrever(participante);
+        }
     }
 
     public void cancelarInscricao(String idEvento, String idParticipante){
         Evento evento = this.eventos.get(idEvento);
         Participante participante = this.participante.get(idParticipante);
-        evento.cancelarInscricao(participante);
+        if(evento == null){
+            throw new EventoNaoEncontradoException("Evento não encontrado");
+        }else if(participante == null) {
+            throw new ParticipanteNaoEncontradoException("Participante não Encontrado");
+        }else{
+            evento.cancelarInscricao(participante);
+        }
+
     }
 }

@@ -1,5 +1,7 @@
 package model;
 
+import exception.ParticipanteJaInscritoException;
+
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -33,7 +35,7 @@ public class Evento {
 
     public void inscrever(Participante participante){
         if(inscritos.contains(participante)){
-            System.out.println("Participante Já Inscrito neste Evento.");
+            throw new ParticipanteJaInscritoException("Participante Já Inscrito neste Evento.");
 
         }else if(inscritos.size() >= capacidade){
             filaEspera.add(participante);
