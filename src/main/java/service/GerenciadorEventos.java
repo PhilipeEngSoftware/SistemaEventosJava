@@ -22,7 +22,9 @@ public class GerenciadorEventos{
         this.eventosPorCategoria = new HashMap<>();
     }
 
-    public void cadastrarParticipante(Participante participante){
+    public void cadastrarParticipante(String nome,String email){
+        String id = String.valueOf(this.participante.size() + 1);
+        Participante participante = new Participante(id, nome, email);
         this.participante.put(participante.getEmail(), participante);
     }
 
